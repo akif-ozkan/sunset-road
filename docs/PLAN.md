@@ -59,7 +59,7 @@
 
 #### 7A. Google Play Store (First)
 - [x] Add store-ready privacy policy page (`privacy.html`).
-- [ ] Add PNG app icons (`192x192`, `512x512`) and link them in `manifest.json`.
+- [x] Add PNG app icons (`192x192`, `512x512`) and link them in `manifest.json`.
 - [ ] Generate signed `.aab` package via **PWABuilder** (Trusted Web Activity) or **Capacitor** from the live HTTPS URL.
 - [ ] Create Google Play Developer account (\$25 one-time), upload `.aab`, screenshots, icon, feature graphic, and `privacy.html` URL.
 - [ ] Complete closed testing (14 days if required for new personal account) and publish to production.
