@@ -723,10 +723,10 @@ const traffic = [];
 for (let i = 0; i < 12; i++) { const c = makeCar(TI[i % 5], tcols[i % 7], false); c.userData.s = 0; c.userData.lane = 0; scene.add(c); traffic.push(c); }
 function respawn(c, initial) {
   for (let k = 0; k < 8; k++) {
-    const lane = [-4, 0, 4][Math.floor(Math.random() * 3)], z = initial ? -rnd(60, 420) : -rnd(380, 440);
-    if (traffic.every(o => o === c || !o.visible || o.userData.lane !== lane || Math.abs(o.position.z - z) > 30)) { c.userData.lane = lane; c.position.set(lane, 0, z); break; }
+    const lane = [-4, 0, 4][Math.floor(Math.random() * 3)], z = initial ? -rnd(26, 260) : -rnd(240, 320);
+    if (traffic.every(o => o === c || !o.visible || o.userData.lane !== lane || Math.abs(o.position.z - z) > 26)) { c.userData.lane = lane; c.position.set(lane, 0, z); break; }
   }
-  c.userData.s = rnd(14, 38);
+  c.userData.s = rnd(14, 30);
 }
 const SL = 120, slGeo = new THREE.BufferGeometry(), slP = new Float32Array(SL * 6), slH = [];
 for (let i = 0; i < SL; i++) slH.push([rnd(-14, 14), rnd(.4, 9), -rnd(0, 90)]);
