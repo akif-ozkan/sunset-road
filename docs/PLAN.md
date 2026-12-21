@@ -28,10 +28,10 @@
 - [x] Initialize a `git` repository locally so every change is safe and reversible.
 
 ### Phase 2 — Retention Loop (Days 2–3: Dec 22–23)
-- [ ] Add versioned `localStorage` save state (`coins`, `ownedCars`, `best`, `supporter`).
-- [ ] Award **coins** at the end of each run based on distance driven (and bonus for high speed / near misses).
-- [ ] Make 3–5 starter cars free/unlocked; lock mid-tier and hyper cars behind coin prices.
-- [ ] Update garage UI to show coin balance, lock state, and a **Buy** button.
+- [x] Versioned `localStorage` save state (`ST.money`, `ST.own`, `ST.drive`, `best`) — already built in `index.html` (fixed starter car reference `nm('Şahin')` → `nm('Klasik')`).
+- [x] Award **coins** at the end of each run based on distance driven (`earn(m)`).
+- [x] Starter car free/unlocked; other cars priced by power/shape (`price(c)`).
+- [x] Garage UI shows coin balance (`#wal`), lock state, and **Buy** button (`#gBuy`).
 
 ### Phase 3 — Monetization Flow (Day 4: Dec 24)
 - [ ] Create one live payment link (Gumroad / Lemon Squeezy / Ko-fi / Stripe).

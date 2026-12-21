@@ -991,7 +991,7 @@ Object.assign(L, {
 
 /* ---------- Ekonomi: fiyat güce göre, kazanç mesafeye göre ---------- */
 const nm = m => CARS.findIndex(c => c.model === m);
-ST.money = ST.money ?? 2000; ST.own = ST.own || [nm('Şahin')];
+ST.money = ST.money ?? 2000; ST.own = ST.own || [nm('Klasik')];
 if (ST.drive == null || !ST.own.includes(ST.drive)) ST.drive = ST.own[0];
 const price = c => Math.round(Math.pow(c.hp, 1.75) * .45 * ({hyper: 1.5, sport: 1.15}[c.shape] || 1) / 100) * 100;
 const earn = m => Math.floor(m * 2 * (1 + m / 2000));      // uzun gittikçe metre başına kazanç artar
