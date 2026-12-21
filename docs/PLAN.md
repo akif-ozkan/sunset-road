@@ -1,0 +1,66 @@
+# Sunset Road — 10-Day MVP & Monetization Plan (Before 2027)
+
+**Window:** Dec 21, 2026 → Dec 31, 2026  
+**Objective:** Launch a polished, legally clean web MVP and collect your first revenue before 2027.
+
+## Core Strategy
+
+- **Ship on the web** (no App Store / Play Store review delay).
+- **Keep it free-to-play with one clear paid offer:** **Supporter / Full Garage Pack (\$2.99–\$4.99)** via Gumroad, Lemon Squeezy, Ko-fi, or Stripe Payment Link — plus an **Itch.io** page ("Pay what you want" / \$2.99 minimum).
+- **No backend required:** MVP runs 100% client-side on free static hosting (Cloudflare Pages, Netlify, or GitHub Pages).
+
+---
+
+## Priority Matrix
+
+- **P0 (Must ship to make money):** Legal car names, coin/cash progression, garage car locks, Supporter Pack unlock UI, payment link, static deploy + Itch.io page, social preview tags.
+- **P1 (Drives conversion & viral growth):** Near-miss bonus cash + HUD popup, "Share Score / Challenge a Friend" button on crash screen, PWA manifest + icon, subtle polish (audio/feel).
+- **P2 (After 2027):** Separate JS/CSS build pipeline, online leaderboards, ad-portal SDKs (CrazyGames / Poki), custom 3D car meshes, seasonal events.
+
+---
+
+## Step-by-Step Schedule
+
+### Phase 1 — Foundation & Legal Cleanup (Day 1: Dec 21)
+- [x] Pull source code from OneCompiler into local workspace.
+- [x] Create `AGENTS.md`, `docs/ARCHITECTURE.md`, and `docs/PLAN.md`.
+- [x] **Rename real car brands/models in `RAW`** to original/parody names so the game is safe to monetize.
+- [x] Initialize a `git` repository locally so every change is safe and reversible.
+
+### Phase 2 — Retention Loop (Days 2–3: Dec 22–23)
+- [ ] Add versioned `localStorage` save state (`coins`, `ownedCars`, `best`, `supporter`).
+- [ ] Award **coins** at the end of each run based on distance driven (and bonus for high speed / near misses).
+- [ ] Make 3–5 starter cars free/unlocked; lock mid-tier and hyper cars behind coin prices.
+- [ ] Update garage UI to show coin balance, lock state, and a **Buy** button.
+
+### Phase 3 — Monetization Flow (Day 4: Dec 24)
+- [ ] Create one live payment link (Gumroad / Lemon Squeezy / Ko-fi / Stripe).
+- [ ] Add a clean **"Unlock All Cars (\$2.99)"** button in the main menu and garage.
+- [ ] Wire up the simple unlock mechanism (e.g., unlock code or redirect parameter) that sets `supporter = true` locally and unlocks all cars immediately.
+- [ ] Ensure every new UI string is added to `L` (at least `en`, fallback to `en` for others).
+
+### Phase 4 — Launch Polish (Days 5–6: Dec 25–26)
+- [ ] Add **Share Score** button on the crash screen (`#msg`) with `navigator.share` + clipboard fallback.
+- [ ] Add OpenGraph & Twitter Card meta tags, title, description, and favicon.
+- [ ] Add `manifest.json` so mobile players can "Add to Home Screen".
+- [ ] Test on both desktop and mobile viewports (including RTL Arabic mode and low-end graphics preset).
+
+### Phase 5 — Deploy & Publish (Day 7: Dec 27)
+- [ ] Deploy static build to **Netlify / Cloudflare Pages / GitHub Pages**.
+- [ ] Publish on **Itch.io** as an HTML5 web game (enable "Pay what you want" / Supporter tip).
+- [ ] Verify the live payment link and unlock flow end-to-end on a real device.
+
+### Phase 6 — Distribution & Iteration (Days 8–10: Dec 28–31)
+- [ ] Record 2–3 short vertical gameplay clips (15–30s: sunset highway, high-speed overtakes, garage preview).
+- [ ] Post to TikTok / Reels / Shorts, X, and Reddit (`r/WebGames`, `r/IndieGaming`, `r/threejs`).
+- [ ] Watch player feedback, fix urgent bugs, tune coin/price balance, and push updates immediately.
+
+---
+
+## Definition of Done (MVP Ready)
+
+- Zero real-world trademarked car names in the UI or code.
+- Players earn coins every run and can unlock cars in the garage.
+- Live payment link works and clearly explains what the buyer gets.
+- Game is playable on a public HTTPS URL and on Itch.io.
+- Crash screen encourages both **instant retry** and **sharing a high score**.
