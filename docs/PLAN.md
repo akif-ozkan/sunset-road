@@ -55,6 +55,21 @@
 - [ ] Post to TikTok / Reels / Shorts, X, and Reddit (`r/WebGames`, `r/IndieGaming`, `r/threejs`).
 - [ ] Watch player feedback, fix urgent bugs, tune coin/price balance, and push updates immediately.
 
+### Phase 7 — Mobile Store Rollout (Post-Web Launch)
+
+#### 7A. Google Play Store (First)
+- [x] Add store-ready privacy policy page (`privacy.html`).
+- [ ] Add PNG app icons (`192x192`, `512x512`) and link them in `manifest.json`.
+- [ ] Generate signed `.aab` package via **PWABuilder** (Trusted Web Activity) or **Capacitor** from the live HTTPS URL.
+- [ ] Create Google Play Developer account (\$25 one-time), upload `.aab`, screenshots, icon, feature graphic, and `privacy.html` URL.
+- [ ] Complete closed testing (14 days if required for new personal account) and publish to production.
+
+#### 7B. Apple App Store (Second)
+- [ ] Wrap the game using **Capacitor** (iOS project via Xcode on macOS).
+- [ ] Test touch steering wheel, safe-area insets, sound unlock, and WebGL performance on real iOS devices.
+- [ ] Note: Replace external web payment links (`PAY_URL`) with Apple In-App Purchase (or ship as a free/paid app) to comply with App Store Guideline 3.1.1.
+- [ ] Enroll in Apple Developer Program (\$99/year), prepare App Store screenshots & metadata, and submit via Xcode / App Store Connect.
+
 ---
 
 ## Definition of Done (MVP Ready)
