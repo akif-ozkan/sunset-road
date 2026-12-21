@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Sunset Road</title>
+<meta name="description" content="3D endless highway racer — weave through sunset traffic, unlock 50 cars, and beat your best distance.">
+<meta name="theme-color" content="#ff8a4c">
+<meta property="og:title" content="Sunset Road — 3D Highway Racer">
+<meta property="og:description" content="Weave through endless sunset traffic, earn coins, and unlock 50 cars right in your browser.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sunset Road — 3D Highway Racer">
+<meta name="twitter:description" content="Weave through endless sunset traffic, earn coins, and unlock 50 cars right in your browser.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8a4c'/%3E%3Cstop offset='1' stop-color='%231a1030'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='28' r='13' fill='%23ffd27a'/%3E%3Cpolygon points='0,64 26,38 38,38 64,64' fill='%23140e24'/%3E%3Cline x1='32' y1='42' x2='32' y2='62' stroke='%23ffd27a' stroke-width='3' stroke-dasharray='5 4'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Noto+Sans:wght@500;700&family=Noto+Sans+Arabic:wght@500;700&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;font-family:'Rajdhani','Noto Sans','Noto Sans Arabic','Segoe UI',system-ui,sans-serif;color:#fff1de;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
@@ -73,7 +83,7 @@
   <div id="dash"><svg id="tach" viewBox="-100 -100 200 200"></svg><svg id="speedo" viewBox="-100 -100 200 200"></svg></div>
   <button id="menuB" class="tb" data-i="menuB"></button><button id="camB" class="tb"></button>
   <div id="hint" data-i="hint"></div>
-  <div id="msg" class="hide"><h1 data-i="crashT"></h1><p id="t2"></p><div><button class="btn big act" id="again" data-i="again" style="display:inline-block;min-width:0"></button> <button class="btn big" id="toM" data-i="menuB" style="display:inline-block;min-width:0"></button></div></div>
+  <div id="msg" class="hide"><h1 data-i="crashT"></h1><p id="t2"></p><div><button class="btn big act" id="again" data-i="again" style="display:inline-block;min-width:0"></button> <button class="btn big" id="shareB" data-i="shareB" style="display:inline-block;min-width:0"></button> <button class="btn big" id="toM" data-i="menuB" style="display:inline-block;min-width:0"></button></div></div>
 </div>
 <div id="ctl">
   <div id="wheel"><svg viewBox="-100 -100 200 200">
@@ -192,7 +202,15 @@ c_coupe:['Coupé','Coupé','كوبيه','Coupe','Coupé','Cupé','Cupê','Куп
 c_sport:['Sports car','Sportive','سيارة رياضية','Spor','Sportwagen','Deportivo','Esportivo','Спорткар'],
 c_hyper:['Hypercar','Hypercar','هايبركار','Hypercar','Hypercar','Hiperdeportivo','Hipercarro','Гиперкар'],
 c_suv:['SUV','SUV','دفع رباعي','SUV','SUV','SUV','SUV','Внедорожник'],
-c_pickup:['Pickup','Pick-up','بيك أب','Pikap','Pick-up','Pickup','Picape','Пикап']
+c_pickup:['Pickup','Pick-up','بيك أب','Pikap','Pick-up','Pickup','Picape','Пикап'],
+unlockAll:['UNLOCK ALL CARS · $2.99','TOUT DÉBLOQUER · 2,99 $','افتح جميع السيارات · $2.99','TÜM ARABALARI AÇ · $2.99','ALLE AUTOS · 2,99 $','DESBLOQUEAR TODO · $2.99','DESBLOQUEAR TUDO · $2.99','ОТКРЫТЬ ВСЕ АВТО · $2.99'],
+haveCode:['Enter unlock code (from your receipt):'],
+vipOk:['Supporter Pack unlocked! All 50 cars are yours.'],
+vipBad:['Invalid unlock code. Check your receipt and try again.'],
+vipBadge:['★ SUPPORTER'],
+shareB:['SHARE','PARTAGER','مشاركة','PAYLAŞ','TEILEN','COMPARTIR','COMPARTILHAR','ПОДЕЛИТЬСЯ'],
+shareTxt:['I drove {d} m on Sunset Road! Best: {b} m. Can you beat me?'],
+copied:['Score copied!']
 };
 let LI = 0;
 const tx = k => (L[k] && L[k][LI]) || (L[k] && L[k][0]) || k;
@@ -990,16 +1008,76 @@ Object.assign(L, {
 });
 
 /* ---------- Ekonomi: fiyat güce göre, kazanç mesafeye göre ---------- */
+const PAY_URL = ''; // Paste your Gumroad / Lemon Squeezy / Ko-fi / Stripe Payment Link here
+const UNLOCK_CODES = ['SUNSET-VIP-2026']; // Replace with your secret receipt code(s)
 const nm = m => CARS.findIndex(c => c.model === m);
 ST.money = ST.money ?? 2000; ST.own = ST.own || [nm('Klasik')];
+function unlockAllCars(silent) {
+  ST.supporter = true;
+  ST.own = CARS.map((_, i) => i);
+  try { save(); } catch (e) {}
+  if (typeof buildGarage === 'function') buildGarage();
+  if (typeof shopUI === 'function') shopUI();
+  if (typeof supUI === 'function') supUI();
+  if (!silent) alert(tx('vipOk'));
+}
+if (ST.supporter) ST.own = CARS.map((_, i) => i);
 if (ST.drive == null || !ST.own.includes(ST.drive)) ST.drive = ST.own[0];
 const price = c => Math.round(Math.pow(c.hp, 1.75) * .45 * ({hyper: 1.5, sport: 1.15}[c.shape] || 1) / 100) * 100;
 const earn = m => Math.floor(m * 2 * (1 + m / 2000));      // uzun gittikçe metre başına kazanç artar
 const fmt = n => n.toLocaleString(LANGS[LI].c);
 
-document.head.insertAdjacentHTML('beforeend', '<style>#wal{position:fixed;z-index:30;right:14px;top:48px;padding:5px 12px;border-radius:10px;background:rgba(10,8,25,.6);border:1px solid rgba(255,200,120,.5);font:700 20px Rajdhani,sans-serif;color:#ffd27a;direction:ltr}#wal small{color:#9dffb0;font-size:15px}body.inmenu #wal{top:14px}</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>#wal{position:fixed;z-index:30;right:14px;top:48px;padding:5px 12px;border-radius:10px;background:rgba(10,8,25,.6);border:1px solid rgba(255,200,120,.5);font:700 20px Rajdhani,sans-serif;color:#ffd27a;direction:ltr}#wal small{color:#9dffb0;font-size:15px}body.inmenu #wal{top:14px}.sup{background:linear-gradient(90deg,#ffd27a,#ff8a4c)!important;color:#1a0f2a!important;border-color:transparent!important}#vipTag{display:none;margin-top:8px;padding:4px 10px;border-radius:8px;background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.55);color:#ffd27a;font:700 15px Rajdhani,sans-serif}</style>');
 document.body.insertAdjacentHTML('beforeend', '<div id="wal"></div>');
-$('gPlay').insertAdjacentHTML('beforebegin', '<div id="shopInfo" style="margin:6px 0;font-size:18px"></div><button class="btn big act" id="gBuy" data-i="buy"></button>');
+$('bHelp').insertAdjacentHTML('afterend', '<button class="btn sup" id="bSup" data-i="unlockAll"></button><div id="vipTag" data-i="vipBadge"></div>');
+$('gPlay').insertAdjacentHTML('beforebegin', '<div id="shopInfo" style="margin:6px 0;font-size:18px"></div><button class="btn big act" id="gBuy" data-i="buy"></button><button class="btn sup" id="gSup" data-i="unlockAll" style="margin-inline-start:6px;padding:9px 16px;font-size:17px"></button>');
+
+function supUI() {
+  const s = !!ST.supporter;
+  if ($('bSup')) $('bSup').style.display = s ? 'none' : 'block';
+  if ($('gSup')) $('gSup').style.display = s ? 'none' : 'inline-block';
+  if ($('vipTag')) $('vipTag').style.display = s ? 'inline-block' : 'none';
+}
+function tryUnlockCode(raw) {
+  const code = (raw || '').trim().toUpperCase();
+  if (!code) return false;
+  if (UNLOCK_CODES.includes(code)) { unlockAllCars(false); return true; }
+  alert(tx('vipBad')); return false;
+}
+function openSupporter() {
+  if (PAY_URL) window.open(PAY_URL, '_blank', 'noopener');
+  setTimeout(() => {
+    const code = prompt(tx('haveCode'));
+    if (code !== null) tryUnlockCode(code);
+  }, PAY_URL ? 400 : 0);
+}
+if ($('bSup')) $('bSup').onclick = openSupporter;
+if ($('gSup')) $('gSup').onclick = openSupporter;
+if ($('shareB')) $('shareB').onclick = async () => {
+  const d = Math.floor(dist / 10);
+  const text = tx('shareTxt').replace('{d}', d).replace('{b}', best) + ' ' + location.href;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Sunset Road', text }); return; }
+  } catch (e) {}
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      const b = $('shareB'), old = b.textContent;
+      b.textContent = tx('copied');
+      setTimeout(() => { b.textContent = old; }, 1600);
+      return;
+    }
+  } catch (e) {}
+  prompt(tx('shareB'), text);
+};
+try {
+  const qCode = new URLSearchParams(location.search).get('unlock');
+  if (qCode && !ST.supporter && UNLOCK_CODES.includes(qCode.trim().toUpperCase())) {
+    unlockAllCars(false);
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
+} catch (e) {}
+supUI();
 
 function shopUI() {
   const c = CARS[idx], o = ST.own.includes(idx), p = price(c);
@@ -1021,7 +1099,7 @@ const _bg = buildGarage;  buildGarage = function () {
     e.style.opacity = o ? 1 : .75;
   });
 };
-const _al = applyLang;    applyLang = function () { _al(); shopUI(); };
+const _al = applyLang;    applyLang = function () { _al(); shopUI(); supUI(); };
 const _begin = begin;     begin = function () { if (!ST.own.includes(idx)) selectCar(ST.drive); _begin(); };
 const _crash = crash;     crash = function () {
   _crash(); const e = earn(Math.floor(dist / 10)); ST.money += e; save();

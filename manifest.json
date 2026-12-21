@@ -1,0 +1,10 @@
+{
+  "name": "Sunset Road",
+  "short_name": "Sunset Road",
+  "description": "3D endless highway racer — weave through sunset traffic, unlock 50 cars, and chase your high score.",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1a1030",
+  "theme_color": "#ff8a4c"
+}

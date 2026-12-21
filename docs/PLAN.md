@@ -34,15 +34,15 @@
 - [x] Garage UI shows coin balance (`#wal`), lock state, and **Buy** button (`#gBuy`).
 
 ### Phase 3 — Monetization Flow (Day 4: Dec 24)
-- [ ] Create one live payment link (Gumroad / Lemon Squeezy / Ko-fi / Stripe).
-- [ ] Add a clean **"Unlock All Cars (\$2.99)"** button in the main menu and garage.
-- [ ] Wire up the simple unlock mechanism (e.g., unlock code or redirect parameter) that sets `supporter = true` locally and unlocks all cars immediately.
-- [ ] Ensure every new UI string is added to `L` (at least `en`, fallback to `en` for others).
+- [ ] Create one live payment link (Gumroad / Lemon Squeezy / Ko-fi / Stripe) and paste it into `PAY_URL` in `index.html`.
+- [x] Add a clean **"Unlock All Cars ($2.99)"** button in the main menu (`#bSup`) and garage (`#gSup`).
+- [x] Wire up client-side unlock mechanism (`UNLOCK_CODES` prompt + `?unlock=<code>` URL parameter) that sets `ST.supporter = true` and unlocks all 50 cars.
+- [x] Ensure every new UI string is added to `L` (`en` minimum, with fallback to `en`).
 
 ### Phase 4 — Launch Polish (Days 5–6: Dec 25–26)
-- [ ] Add **Share Score** button on the crash screen (`#msg`) with `navigator.share` + clipboard fallback.
-- [ ] Add OpenGraph & Twitter Card meta tags, title, description, and favicon.
-- [ ] Add `manifest.json` so mobile players can "Add to Home Screen".
+- [x] Add **Share Score** button on the crash screen (`#msg`) with `navigator.share` + clipboard fallback.
+- [x] Add OpenGraph & Twitter Card meta tags, title, description, and SVG favicon.
+- [x] Add `manifest.json` so mobile players can "Add to Home Screen".
 - [ ] Test on both desktop and mobile viewports (including RTL Arabic mode and low-end graphics preset).
 
 ### Phase 5 — Deploy & Publish (Day 7: Dec 27)
