@@ -34,7 +34,7 @@
 - [x] Garage UI shows coin balance (`#wal`), lock state, and **Buy** button (`#gBuy`).
 
 ### Phase 3 — Monetization Flow (Day 4: Dec 24)
-- [ ] Create one live payment link (Gumroad / Lemon Squeezy / Ko-fi / Stripe) and paste it into `PAY_URL` in `index.html`.
+- [x] Create one live payment link (Gumroad) and wire it into `PAY_URL` in `index.html`.
 - [x] Add a clean **"Unlock All Cars ($2.99)"** button in the main menu (`#bSup`) and garage (`#gSup`).
 - [x] Wire up client-side unlock mechanism (`UNLOCK_CODES` prompt + `?unlock=<code>` URL parameter) that sets `ST.supporter = true` and unlocks all 50 cars.
 - [x] Ensure every new UI string is added to `L` (`en` minimum, with fallback to `en`).
