@@ -13,6 +13,10 @@
 
 [**Play Now**](https://akif-ozkan.github.io/sunset-road/) · [**Report Bug**](https://github.com/akif-ozkan/sunset-road/issues) · [**Privacy Policy**](privacy.html)
 
+<br/>
+
+<img src="docs/preview.gif" width="480" alt="Sunset Road live gameplay preview" />
+
 </div>
 
 ---
@@ -25,6 +29,13 @@ Just **vanilla HTML, CSS, JavaScript, and Three.js r128** delivering a smooth, m
 ## Highlights
 
 - **50 procedural cars** across 7 body styles (`hatch`, `sedan`, `coupe`, `sport`, `hyper`, `suv`, `pickup`) with custom power, top speed, acceleration, and paint swatches
+- **Near-Miss combo system** — weave closely past traffic at speed to build `x2`, `x3` multipliers and earn bonus coins
+
+## Screenshots
+
+| Main Menu | Gameplay & Near-Miss |
+| :---: | :---: |
+| <img src="docs/screenshot-menu.png" width="380" alt="Sunset Road main menu" /> | <img src="docs/screenshot-gameplay.png" width="380" alt="Sunset Road gameplay" /> |
 - **Single-file architecture** — entire game (scene, bloom post-processing, Web Audio engine synth, physics, garage, economy, i18n) lives in [`index.html`](index.html)
 - **Desktop & mobile ready** — keyboard steering on desktop, touch steering wheel + pedals with safe-area insets on mobile
 - **3 times of day** — Sunset, Day, and Night with dynamic lighting and bloom
