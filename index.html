@@ -726,8 +726,8 @@ const traffic = [];
 for (let i = 0; i < 12; i++) { const c = makeCar(TI[i % 5], tcols[i % 7], false); c.userData.s = 0; c.userData.lane = 0; scene.add(c); traffic.push(c); }
 function respawn(c, initial) {
   for (let k = 0; k < 8; k++) {
-    const lane = [-4, 0, 4][Math.floor(Math.random() * 3)], z = initial ? -rnd(26, 260) : -rnd(240, 320);
-    if (traffic.every(o => o === c || !o.visible || o.userData.lane !== lane || Math.abs(o.position.z - z) > 26)) { c.userData.lane = lane; c.position.set(lane, 0, z); break; }
+    const lane = [-4, 0, 4][Math.floor(Math.random() * 3)], z = initial ? -rnd(18, 175) : -rnd(150, 220);
+    if (traffic.every(o => o === c || !o.visible || o.userData.lane !== lane || Math.abs(o.position.z - z) > 18)) { c.userData.lane = lane; c.position.set(lane, 0, z); break; }
   }
   c.userData.s = rnd(14, 30);
   c.userData.nm = 0;
