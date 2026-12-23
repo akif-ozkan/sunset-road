@@ -7,6 +7,7 @@
 **A 3D endless highway racer with 50 procedural cars, bloom post-processing, and 8 languages — packed into a single 100 KB HTML file.**
 
 [![Play Live](https://img.shields.io/badge/▶_PLAY_LIVE-Sunset_Road-ff8a4c?style=for-the-badge)](https://akif-ozkan.github.io/sunset-road/)
+[![Play on itch.io](https://img.shields.io/badge/itch.io-Sunset_Road-FA5C5C?style=for-the-badge&logo=itch.io&logoColor=white)](https://akif-ozkan.itch.io/sunset-road)
 [![Three.js](https://img.shields.io/badge/Three.js-r128-000000?style=for-the-badge&logo=three.js)](https://threejs.org/)
 [![Single File](https://img.shields.io/badge/Zero_Build-~100_KB_HTML-ffd27a?style=for-the-badge)](index.html)
 [![License: MIT](https://img.shields.io/badge/License-MIT-e8456b?style=for-the-badge)](LICENSE)
