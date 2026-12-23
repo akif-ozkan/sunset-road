@@ -41,6 +41,8 @@
   #pedals{display:flex;gap:14px;align-items:flex-end;pointer-events:auto}
   .ped{width:clamp(70px,18vmin,96px);border-radius:16px;border:2px solid #5c5c6a;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px;box-sizing:border-box;font-weight:700;font-size:16px;color:#d9d9e4;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 6px,transparent 6px 16px),linear-gradient(#3e3e4a,#1b1b22);box-shadow:0 6px 14px rgba(0,0,0,.5);transition:transform .06s}
   #gas{height:clamp(120px,30vmin,170px)}#brake{height:clamp(84px,21vmin,115px)}
+  #nos{height:clamp(74px,18vmin,100px);border-color:#ff8a4c;background:linear-gradient(#ff8a4c,#b52a48);color:#fff;font-size:15px}
+  #nos.on{box-shadow:0 0 22px rgba(255,140,70,.95);border-color:#ffd27a}
   .ped.on{transform:translateY(5px) scale(.97);border-color:#ffb36a;box-shadow:0 0 18px rgba(255,150,70,.6)}
   body.inmenu #hud>:not(#msg),body.inmenu #ctl,body.inmenu #vig{display:none!important}
   body.cleanhud #hud>:not(#msg),body.cleanhud #ctl,body.cleanhud #wal{opacity:0!important;pointer-events:none!important}
@@ -96,7 +98,7 @@
     <circle r="86" fill="none" stroke="#17171d" stroke-width="16"/><circle r="86" fill="none" stroke="#5a5a68" stroke-width="2.5"/>
     <path d="M-84 8 Q0 -2 84 8" fill="none" stroke="#2a2a33" stroke-width="12" stroke-linecap="round"/><path d="M0 8 V84" stroke="#2a2a33" stroke-width="12"/>
     <circle r="21" fill="#22222b" stroke="#6a6a78" stroke-width="3"/><rect x="-4" y="-94" width="8" height="18" rx="2" fill="#e03348"/></svg></div>
-  <div id="pedals"><div id="brake" class="ped" data-i="brakeP"></div><div id="gas" class="ped" data-i="gasP"></div></div>
+  <div id="pedals"><div id="nos" class="ped">NOS</div><div id="brake" class="ped" data-i="brakeP"></div><div id="gas" class="ped" data-i="gasP"></div></div>
 </div>
 
 <div id="menu" class="show">
@@ -750,7 +752,7 @@ for (let i = 0; i < 48; i++) { const s = new THREE.Sprite(new THREE.SpriteMateri
 function puff(x, z) { const s = smoke[smI++ % 48]; s.visible = true; s.position.set(x, .25, z); s.userData = {l: 1, vx: rnd(-.6, .6), vy: rnd(.8, 1.6)}; s.scale.setScalar(.8); }
 
 /* ================= INPUT ================= */
-const keys = {}, pd = {gas: 0, brake: 0};
+const keys = {}, pd = {gas: 0, brake: 0, nos: 0};
 let kDir = 0, wAng = 0, wDrag = false, wBase = 0, wStart = 0;
 let state = 'menu', v = 0, px = 0, steer = 0, latV = 0, latAcc = 0, pitch = 0, roll = 0, yawS = 0, dist = 0, scroll = 0, best = 0, overT = 0, shake = 0, smokeAcc = 0, nmCombo = 0, nmTimer = 0, nmShow = 0, nmBonus = 0;
 let gear = 1, rpm = .22, shiftT = 0, accel = 0, manual = false, spdD = 0, rpmD = .22, camMode = 0;
@@ -762,6 +764,7 @@ $('camB').addEventListener('pointerdown', e => { e.stopPropagation(); cycleCam()
 $('menuB').addEventListener('pointerdown', e => { e.stopPropagation(); toMenu(); });
 addEventListener('keydown', e => {
   keys[e.code] = true;
+  if (e.code === 'Space') e.preventDefault();
   if (e.code === 'Escape') { if (state !== 'menu') toMenu(); else showScr('main'); }
   if (e.code === 'KeyH' && state === 'play') document.body.classList.toggle('cleanhud');
   if (state === 'over' && (e.code === 'Enter' || e.code === 'Space')) begin();
@@ -779,7 +782,7 @@ wEl.addEventListener('pointerdown', e => { e.preventDefault(); wDrag = true; wEl
 wEl.addEventListener('pointermove', e => { if (!wDrag) return; let d = angAt(e) - wStart; if (d > 180) d -= 360; if (d < -180) d += 360; wAng = clamp(wBase + d, -140, 140); });
 ['pointerup', 'pointercancel'].forEach(n => wEl.addEventListener(n, () => wDrag = false));
 function pedal(id, key) { const el = $(id); el.addEventListener('pointerdown', e => { e.preventDefault(); el.setPointerCapture(e.pointerId); pd[key] = 1; el.classList.add('on'); initAudio(); }); ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, () => { pd[key] = 0; el.classList.remove('on'); })); }
-pedal('gas', 'gas'); pedal('brake', 'brake');
+pedal('gas', 'gas'); pedal('brake', 'brake'); pedal('nos', 'nos');
 if ('ontouchstart' in window || coarse) $('ctl').classList.add('show');
 document.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('resize', applySize);
@@ -865,7 +868,7 @@ function frame() {
   const playing = state === 'play', menu = state === 'menu';
   const gas = playing && !!(keys.ArrowUp || keys.KeyW || pd.gas), brake = playing && !!(keys.ArrowDown || keys.KeyS || pd.brake);
   const hand = playing && !!(keys.ShiftLeft || keys.ShiftRight);
-  const nitro = playing && gas && !!keys.Space;
+  const nitro = playing && gas && !!(keys.Space || pd.nos);
 
   const kd = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
   kDir += (kd - kDir) * Math.min(1, 6 * dt);
@@ -876,7 +879,7 @@ function frame() {
   accel = 0; let screech = 0, rail = false, grip = 1;
   const vn = v / K;
   if (playing) {
-    if (nitro && v < topV * 1.15) v += 14 * dt;
+    if (nitro && v < 140 * K) v += 14 * dt;
     steer = wheelOn ? wAng / 140 : kDir;
     const cut = shiftT > 0 || rpm > .985, lug = (gear > 1 && gearRpm(gear, v) < .3) ? .45 : 1;
     let a = -(.8 + v * .01 / K + v * v * .00019 / (K * K)) * PA;
