@@ -327,7 +327,7 @@ renderer.outputEncoding = THREE.sRGBEncoding;
 document.body.prepend(renderer.domElement);
 const aniso = renderer.capabilities.getMaxAnisotropy();
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xf0905c, 70, 420);
+scene.fog = new THREE.Fog(0xf0905c, 60, 440);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, .1, 3000);
 
 const FXShader = {
@@ -396,9 +396,9 @@ ridge(-910, 22, 70, 1.3, 0); ridge(-750, 14, 62, 4.1, 1); ridge(-610, 8, 58, 2.7
 
 /* time-of-day presets: 0 sunset, 1 day, 2 night */
 const TOD = [
- {top:'#0e1240',mid:'#7a3f86',hor:'#f0905c',fog:'#f0905c',sunC:'#ffb070',sun:'#ffc38a',sunI:1.9,sd:[0,.12,-1],ld:[-30,34,12],hemi:.55,hs:'#ffb27a',hg:'#3a2a4a',expo:1.1,stars:.5,win:.8,lamp:1,beam:.035,spot:3.5,mt:'#2a1a3a',cl:['#ff9a8a','#d878a0','#ffb090'],disc:'#ffd9a0',ds:1,gt:'#ffffff',sk:1},
- {top:'#1f5fc0',mid:'#6fa9e6',hor:'#cfe2f2',fog:'#c3d9ec',sunC:'#fff0d0',sun:'#fff3dc',sunI:3.1,sd:[-.25,.55,-1],ld:[-25,55,15],hemi:.95,hs:'#cfe6ff',hg:'#6a5a4a',expo:1,stars:0,win:.05,lamp:0,beam:0,spot:0,mt:'#587a98',cl:['#ffffff','#f3f6ff','#e8eefc'],disc:'#fffbe8',ds:.8,gt:'#c8e69a',sk:.9},
- {top:'#01020a',mid:'#080d2c',hor:'#1d2755',fog:'#121a40',sunC:'#8fa8ff',sun:'#9fb4ff',sunI:.4,sd:[.35,.4,-1],ld:[25,45,10],hemi:.3,hs:'#5a6aa8',hg:'#10101a',expo:1.25,stars:1,win:1.3,lamp:1.7,beam:.07,spot:9,mt:'#06081a',cl:['#2a3566','#202a55','#31407a'],disc:'#dfe8ff',ds:.5,gt:'#9aa6c8',sk:.35}
+ {top:'#0b0d38',mid:'#8a2f7c',hor:'#ff8345',fog:'#f47c48',sunC:'#ffc46b',sun:'#ffd296',sunI:2.25,sd:[0,.12,-1],ld:[-30,34,12],hemi:.62,hs:'#ffae6b',hg:'#2d1e46',expo:1.18,stars:.65,win:1.15,lamp:1.35,beam:.045,spot:4.5,mt:'#241336',cl:['#ff8e72','#e2639f','#ffc078'],disc:'#ffe0a8',ds:1.15,gt:'#ffe0c8',sk:1.15},
+ {top:'#1858c8',mid:'#5ea4ec',hor:'#d8ecff',fog:'#cde2f5',sunC:'#fff4d6',sun:'#fff6e0',sunI:3.3,sd:[-.25,.55,-1],ld:[-25,55,15],hemi:1.05,hs:'#d4ebff',hg:'#645848',expo:1.06,stars:0,win:.05,lamp:0,beam:0,spot:0,mt:'#4f7494',cl:['#ffffff','#f6f9ff','#eaf2ff'],disc:'#fffde8',ds:.88,gt:'#d4f2a4',sk:.95},
+ {top:'#010108',mid:'#060a28',hor:'#1f2c66',fog:'#101842',sunC:'#9ab4ff',sun:'#a6beff',sunI:.48,sd:[.35,.4,-1],ld:[25,45,10],hemi:.35,hs:'#6276c2',hg:'#0e0e1a',expo:1.32,stars:1,win:1.8,lamp:2.1,beam:.085,spot:10.5,mt:'#050718',cl:['#2c3870','#222c5c','#374788'],disc:'#e8f0ff',ds:.58,gt:'#a6b6dc',sk:.4}
 ];
 let envRT = null;
 function buildEnv(c) {
@@ -458,7 +458,7 @@ function applyQ() {
         let rt; try { rt = new THREE.WebGLMultisampleRenderTarget(innerWidth * pr, innerHeight * pr); } catch (e) {}
         composer = new THREE.EffectComposer(renderer, rt);
         composer.addPass(new THREE.RenderPass(scene, camera));
-        bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .6, .55, .78); composer.addPass(bloom);
+        bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .82, .65, .72); composer.addPass(bloom);
         fxPass = new THREE.ShaderPass(FXShader); composer.addPass(fxPass);
         composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
       }
