@@ -22,12 +22,12 @@
   button{font-family:inherit;cursor:pointer}
   #vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(10,5,30,.7));opacity:0}
   #hud{position:fixed;inset:0;pointer-events:none;z-index:2}
-  #score{position:absolute;top:10px;left:14px;font-size:22px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  #score{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:calc(14px + env(safe-area-inset-left,0px));font-size:22px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)}
   #score small{display:block;font-size:13px;font-weight:500;opacity:.75}
-  #dash{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));direction:ltr}
+  #dash{position:absolute;top:calc(4px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));direction:ltr}
   #speedo{width:clamp(84px,13vmin,118px)}#tach{width:clamp(64px,10vmin,90px)}
-  .tb{position:absolute;top:10px;pointer-events:auto;padding:5px 10px;font:700 14px 'Rajdhani','Noto Sans',sans-serif;color:#fff1de;background:rgba(10,8,25,.55);border:1px solid rgba(255,255,255,.3);border-radius:8px}
-  #camB{right:12px}#menuB{right:84px}
+  #topBtns{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));display:flex;gap:6px;pointer-events:none}
+  .tb{pointer-events:auto;padding:8px 14px;font:700 15px 'Rajdhani','Noto Sans',sans-serif;color:#fff1de;background:rgba(10,8,25,.6);border:1px solid rgba(255,255,255,.3);border-radius:8px}
   #hint{position:absolute;left:0;right:0;bottom:26%;text-align:center;font-size:22px;font-weight:700;text-shadow:0 2px 12px #000;transition:opacity .4s}
   #nmPop{position:absolute;left:50%;top:118px;transform:translateX(-50%) scale(.9);font:700 clamp(20px,3.2vw,32px) 'Rajdhani','Noto Sans',sans-serif;color:#ffd27a;text-shadow:0 2px 16px rgba(255,110,40,.9),0 0 28px rgba(0,0,0,.9);letter-spacing:1px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
   #nmPop.on{opacity:1;transform:translateX(-50%) scale(1.06)}
@@ -47,7 +47,7 @@
 
   #menu{position:fixed;inset:0;z-index:20;display:none}#menu.show{display:block}
   .scr{position:absolute;inset:0;display:none}.scr.on{display:flex}
-  #main{flex-direction:column;justify-content:center;align-items:flex-start;padding:0 6vw;background:linear-gradient(90deg,rgba(14,8,34,.85),rgba(14,8,34,0) 65%)}
+  #main{flex-direction:column;justify-content:center;align-items:flex-start;padding:18px 6vw;overflow-y:auto;background:linear-gradient(90deg,rgba(14,8,34,.85),rgba(14,8,34,0) 65%)}
   #menu[dir=rtl] #main{background:linear-gradient(270deg,rgba(14,8,34,.85),rgba(14,8,34,0) 65%)}
   #main h1{font-size:clamp(36px,7vw,92px);line-height:1;margin:0 0 6px;text-transform:uppercase;overflow-wrap:anywhere;text-shadow:0 4px 30px rgba(255,120,70,.45)}
   #main .sub{font-size:clamp(16px,2.2vw,22px);opacity:.8;margin-bottom:22px}
@@ -56,7 +56,7 @@
   .btn.big{font-size:30px;padding:16px 30px}
   #cur{margin-top:20px;font-size:18px;opacity:.9}#cur b{font-size:26px;display:block}
   #garage{align-items:stretch}
-  #gl{width:min(620px,100%);display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(14,8,34,.92),rgba(14,8,34,.78));padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;backdrop-filter:blur(8px)}
+  #gl{width:min(540px,46vw);min-width:min(420px,100%);display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(14,8,34,.92),rgba(14,8,34,.78));padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));box-sizing:border-box;backdrop-filter:blur(8px)}
   #gl h2{margin:0 0 8px;font-size:30px;display:flex;justify-content:space-between;align-items:center}
   #chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;flex:none}
   .ch{flex:none;padding:5px 12px;border-radius:20px;font:700 15px 'Rajdhani','Noto Sans',sans-serif;color:#fff1de;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
@@ -70,14 +70,15 @@
   .st{display:flex;align-items:center;gap:8px;font-size:14px;margin:3px 0}.st b{width:100px;font-weight:500;opacity:.8}
   .st i{flex:1;height:7px;background:rgba(255,255,255,.14);border-radius:4px;overflow:hidden}.st u{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#e8456b);width:0}
   .st span{width:96px;text-align:end}
-  #sw{display:flex;gap:7px;margin:8px 0;flex-wrap:wrap}#sw s{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer}#sw s.act{border-color:#fff;transform:scale(1.15)}
+  #sw{display:flex;gap:8px;margin:8px 0;flex-wrap:wrap}#sw s{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.3);cursor:pointer}#sw s.act{border-color:#fff;transform:scale(1.15)}
   #gf .btn{display:inline-block;min-width:0;margin:4px 8px 0 0;padding:9px 22px;font-size:20px}
-  #setS,#helpS{flex-direction:column;justify-content:center;padding:0 6vw;background:rgba(14,8,34,.82);overflow:auto}
+  #setS,#helpS{flex-direction:column;justify-content:center;padding:20px 6vw;background:rgba(14,8,34,.82);overflow-y:auto}
   .row{display:flex;align-items:center;gap:8px;margin:9px 0;flex-wrap:wrap}.row>span{width:150px;font-size:20px}
   .row button{padding:8px 16px;border-radius:10px;font:700 17px 'Rajdhani','Noto Sans','Noto Sans Arabic',sans-serif;color:#fff1de;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25)}
   .row button.act{background:#ff8a4c;color:#1a0f2a;border-color:#ff8a4c}
   #helpS p{margin:5px 0;font-size:19px;max-width:700px}
-  @media(max-width:700px){#garage{align-items:flex-end}#gl{height:62vh}#cl{grid-template-columns:repeat(2,1fr)}.row>span{width:100%}}
+  @media(max-width:700px){#garage{align-items:flex-end}#gl{width:100%;height:62vh}#cl{grid-template-columns:repeat(2,1fr)}.row>span{width:100%}#main{background:linear-gradient(90deg,rgba(14,8,34,.92),rgba(14,8,34,.45))}}
+  @media(max-height:520px){#main,#setS,#helpS{justify-content:flex-start}}
 </style>
 </head>
 <body class="inmenu">
@@ -85,7 +86,7 @@
 <div id="hud">
   <div id="score"><span id="dist">0</span><small id="best"></small></div>
   <div id="dash"><svg id="tach" viewBox="-100 -100 200 200"></svg><svg id="speedo" viewBox="-100 -100 200 200"></svg></div>
-  <button id="menuB" class="tb" data-i="menuB"></button><button id="camB" class="tb"></button>
+  <div id="topBtns"><button id="menuB" class="tb" data-i="menuB"></button><button id="camB" class="tb"></button></div>
   <div id="hint" data-i="hint"></div>
   <div id="nmPop"></div>
   <div id="msg" class="hide"><h1 data-i="crashT"></h1><p id="t2"></p><div><button class="btn big act" id="again" data-i="again" style="display:inline-block;min-width:0"></button> <button class="btn big" id="shareB" data-i="shareB" style="display:inline-block;min-width:0"></button> <button class="btn big" id="toM" data-i="menuB" style="display:inline-block;min-width:0"></button></div></div>
@@ -1043,7 +1044,7 @@ const price = c => Math.round(Math.pow(c.hp, 1.75) * .45 * ({hyper: 1.5, sport: 
 const earn = m => Math.floor(m * 2 * (1 + m / 2000));      // uzun gittikçe metre başına kazanç artar
 const fmt = n => n.toLocaleString(LANGS[LI].c);
 
-document.head.insertAdjacentHTML('beforeend', '<style>#wal{position:fixed;z-index:30;right:14px;top:48px;padding:5px 12px;border-radius:10px;background:rgba(10,8,25,.6);border:1px solid rgba(255,200,120,.5);font:700 20px Rajdhani,sans-serif;color:#ffd27a;direction:ltr}#wal small{color:#9dffb0;font-size:15px}body.inmenu #wal{top:14px}.sup{background:linear-gradient(90deg,#ffd27a,#ff8a4c)!important;color:#1a0f2a!important;border-color:transparent!important}#vipTag{display:none;margin-top:8px;padding:4px 10px;border-radius:8px;background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.55);color:#ffd27a;font:700 15px Rajdhani,sans-serif}</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>#wal{position:fixed;z-index:30;right:calc(14px + env(safe-area-inset-right,0px));top:calc(56px + env(safe-area-inset-top,0px));padding:5px 12px;border-radius:10px;background:rgba(10,8,25,.6);border:1px solid rgba(255,200,120,.5);font:700 20px Rajdhani,sans-serif;color:#ffd27a;direction:ltr}#wal small{color:#9dffb0;font-size:15px}body.inmenu #wal{top:calc(14px + env(safe-area-inset-top,0px))}.sup{background:linear-gradient(90deg,#ffd27a,#ff8a4c)!important;color:#1a0f2a!important;border-color:transparent!important}#bSup{margin-top:14px}#vipTag{display:none;margin-top:8px;padding:4px 10px;border-radius:8px;background:rgba(255,210,122,.18);border:1px solid rgba(255,210,122,.55);color:#ffd27a;font:700 15px Rajdhani,sans-serif}</style>');
 document.body.insertAdjacentHTML('beforeend', '<div id="wal"></div>');
 $('bHelp').insertAdjacentHTML('afterend', '<button class="btn sup" id="bSup" data-i="unlockAll"></button><div id="vipTag" data-i="vipBadge"></div>');
 $('gPlay').insertAdjacentHTML('beforebegin', '<div id="shopInfo" style="margin:6px 0;font-size:18px"></div><button class="btn big act" id="gBuy" data-i="buy"></button><button class="btn sup" id="gSup" data-i="unlockAll" style="margin-inline-start:6px;padding:9px 16px;font-size:17px"></button>');
