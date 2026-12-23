@@ -458,7 +458,7 @@ function applyQ() {
         let rt; try { rt = new THREE.WebGLMultisampleRenderTarget(innerWidth * pr, innerHeight * pr); } catch (e) {}
         composer = new THREE.EffectComposer(renderer, rt);
         composer.addPass(new THREE.RenderPass(scene, camera));
-        bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .82, .65, .72); composer.addPass(bloom);
+        bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), .38, .35, .88); composer.addPass(bloom);
         fxPass = new THREE.ShaderPass(FXShader); composer.addPass(fxPass);
         composer.addPass(new THREE.ShaderPass(THREE.GammaCorrectionShader));
       }
@@ -865,6 +865,7 @@ function frame() {
   const playing = state === 'play', menu = state === 'menu';
   const gas = playing && !!(keys.ArrowUp || keys.KeyW || pd.gas), brake = playing && !!(keys.ArrowDown || keys.KeyS || pd.brake);
   const hand = playing && !!(keys.ShiftLeft || keys.ShiftRight);
+  const nitro = playing && gas && !!keys.Space;
 
   const kd = (keys.ArrowRight || keys.KeyD ? 1 : 0) - (keys.ArrowLeft || keys.KeyA ? 1 : 0);
   kDir += (kd - kDir) * Math.min(1, 6 * dt);
@@ -875,6 +876,7 @@ function frame() {
   accel = 0; let screech = 0, rail = false, grip = 1;
   const vn = v / K;
   if (playing) {
+    if (nitro && v < topV * 1.15) v += 14 * dt;
     steer = wheelOn ? wAng / 140 : kDir;
     const cut = shiftT > 0 || rpm > .985, lug = (gear > 1 && gearRpm(gear, v) < .3) ? .45 : 1;
     let a = -(.8 + v * .01 / K + v * v * .00019 / (K * K)) * PA;
@@ -925,7 +927,7 @@ function frame() {
   const braking = playing && brake;
   player.userData.tail.emissiveIntensity = braking ? 6 : 1.6;
   player.userData.tailG.forEach(s => s.scale.setScalar(braking ? 3 : 1.3));
-  const fire = playing && gas && shiftT > .1 && ['hyper', 'sport', 'coupe'].includes(CAR.shape);
+  const fire = playing && gas && (nitro || (shiftT > .1 && ['hyper', 'sport', 'coupe'].includes(CAR.shape)));
   player.userData.flames.forEach(fl => { fl.visible = fire; if (fire) fl.scale.setScalar(rnd(1.2, 2.2)); });
 
   smokeAcc += dt;
@@ -968,6 +970,10 @@ function frame() {
     const dx = c.userData.lane - c.position.x;
     c.position.x += clamp(dx, -dt * 5.2, dt * 5.2);
     c.rotation.y = clamp(-dx * 0.06, -0.14, 0.14);
+    if (c.userData.tailG) {
+      const blink = Math.abs(dx) > 0.35 && ((performance.now() >> 7) & 1);
+      c.userData.tailG.forEach(s => s.scale.setScalar(blink ? 2.6 : 1.3));
+    }
     const z0 = c.position.z; c.position.z += (v - effS) * dt;
     const lo = Math.min(z0, c.position.z), hi = Math.max(z0, c.position.z);
     rollWheels(c, effS * dt, false);
@@ -978,6 +984,13 @@ function frame() {
       const b = 50 * nmCombo; nmBonus += b;
       if (typeof ST.money === 'number') ST.money += b;
       const el = $('nmPop'); el.textContent = 'NEAR MISS! x' + nmCombo + '  +' + b; el.classList.add('on');
+      shake = Math.max(shake, .14);
+      if (actx && ST.s) {
+        const osc = actx.createOscillator(), gn = actx.createGain(), now = actx.currentTime;
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(520 + nmCombo * 80, now); osc.frequency.exponentialRampToValueAtTime(920 + nmCombo * 120, now + .14);
+        gn.gain.setValueAtTime(.14, now); gn.gain.exponentialRampToValueAtTime(.001, now + .18);
+        osc.connect(gn); gn.connect(actx.destination); osc.start(now); osc.stop(now + .19);
+      }
     }
   });
 
