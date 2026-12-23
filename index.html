@@ -947,13 +947,27 @@ function frame() {
   if (nmShow > 0) { nmShow -= dt; if (nmShow <= 0) $('nmPop').classList.remove('on'); }
   traffic.forEach(c => {
     if (!c.visible) return;
-    let effS = c.userData.s;
+    let effS = c.userData.s, blocked = false;
     for (let j = 0; j < traffic.length; j++) {
       const o = traffic[j];
-      if (o !== c && o.visible && o.userData.lane === c.userData.lane && o.position.z < c.position.z && c.position.z - o.position.z < 16) {
+      if (o !== c && o.visible && o.userData.lane === c.userData.lane && o.position.z < c.position.z && c.position.z - o.position.z < 20) {
+        blocked = true;
         if (o.userData.s < effS) effS = o.userData.s;
       }
     }
+    if (blocked && Math.abs(c.position.x - c.userData.lane) < 0.25) {
+      const cand = [-4, 0, 4].filter(l => l !== c.userData.lane && Math.abs(l - c.userData.lane) <= 4);
+      for (let k = 0; k < cand.length; k++) {
+        const nl = cand[k];
+        if (traffic.every(o => o === c || !o.visible || o.userData.lane !== nl || Math.abs(o.position.z - c.position.z) > 16)) {
+          c.userData.lane = nl;
+          break;
+        }
+      }
+    }
+    const dx = c.userData.lane - c.position.x;
+    c.position.x += clamp(dx, -dt * 5.2, dt * 5.2);
+    c.rotation.y = clamp(-dx * 0.06, -0.14, 0.14);
     const z0 = c.position.z; c.position.z += (v - effS) * dt;
     const lo = Math.min(z0, c.position.z), hi = Math.max(z0, c.position.z);
     rollWheels(c, effS * dt, false);
