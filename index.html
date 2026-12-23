@@ -126,6 +126,7 @@
     <div class="row" data-k="q"><span data-i="graphics"></span><button data-v="0" data-i="low"></button><button data-v="1" data-i="med"></button><button data-v="2" data-i="high"></button></div>
     <div class="row" data-k="t"><span data-i="traffic"></span><button data-v="0" data-i="light"></button><button data-v="1" data-i="normal"></button><button data-v="2" data-i="heavy"></button></div>
     <div class="row" data-k="d"><span data-i="tod"></span><button data-v="0" data-i="sunset"></button><button data-v="1" data-i="day"></button><button data-v="2" data-i="night"></button></div>
+    <div class="row" data-k="gm" id="gmRow" style="display:none"><span>God Mode</span><button data-v="1" data-i="on"></button><button data-v="0" data-i="off"></button></div>
     <div class="row" data-k="s"><span data-i="sound"></span><button data-v="1" data-i="on"></button><button data-v="0" data-i="off"></button></div>
     <div class="row" data-k="l"><span data-i="lang"></span><div id="langB" style="display:contents"></div></div>
     <button class="btn" id="sBack" data-i="back" style="margin-top:14px;min-width:0;align-self:flex-start"></button></div>
@@ -953,6 +954,7 @@ function frame() {
   if (nmTimer > 0) { nmTimer -= dt; if (nmTimer <= 0) nmCombo = 0; }
   if (nmShow > 0) { nmShow -= dt; if (nmShow <= 0) $('nmPop').classList.remove('on'); }
   traffic.forEach(c => {
+    if (ST.gm) { c.visible = false; return; }
     if (!c.visible) return;
     let effS = c.userData.s, blocked = false;
     for (let j = 0; j < traffic.length; j++) {
@@ -1127,11 +1129,18 @@ if ($('shareB')) $('shareB').onclick = async () => {
   prompt(tx('shareB'), text);
 };
 try {
-  const qCode = new URLSearchParams(location.search).get('unlock');
+  const qParams = new URLSearchParams(location.search);
+  const qCode = qParams.get('unlock');
   if (qCode && !ST.supporter && UNLOCK_CODES.includes(qCode.trim().toUpperCase())) {
     unlockAllCars(false);
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
+  if (qParams.get('admin') === 'SR-DEV-2026') {
+    ST.admin = true;
+    save();
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
+  if (ST.admin && $('gmRow')) $('gmRow').style.display = 'flex';
 } catch (e) {}
 supUI();
 
