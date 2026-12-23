@@ -1313,8 +1313,8 @@ setInterval(() => {
   if (u.hl) u.hl.emissiveIntensity = [2.6, 1, 7][d];
   if (u.amb) u.amb.emissiveIntensity = [.7, .15, 2.4][d];
   const run = state === 'play' ? earn(Math.floor(dist / 10)) : 0;
-  if (ST.admin && ST.inf) ST.money = 999999999;
-  $('wal').innerHTML = '🪙 ' + fmt(ST.money + run) + (run ? ' <small>+' + fmt(run) + '</small>' : '');
+  if (ST.admin && ST.inf) { ST.money = 999999999; $('wal').innerHTML = '🪙 ∞'; }
+  else $('wal').innerHTML = '🪙 ' + fmt(ST.money + run) + (run ? ' <small>+' + fmt(run) + '</small>' : '');
 }, 200);
 
 applyLang(); buildGarage(); selectCar(ST.drive);
