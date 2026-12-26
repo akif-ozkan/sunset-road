@@ -1296,15 +1296,15 @@ renderer.render = function (s, c) {
   const want = ck ? THREE.DoubleSide : THREE.FrontSide;
   if (pt.side !== want) { pt.side = want; pt.needsUpdate = true; }
   if (ck) {
-    const S = player.userData.S, y = S.bh + (S.H - S.bh) * .56, z = S.roofF + .18;
+    const S = player.userData.S, y = S.bh + (S.H - S.bh) * .62, z = S.roofF - .38;
     player.updateMatrixWorld(true);
     camera.position.copy(player.localToWorld(new THREE.Vector3(-S.W * .2, y, z)));
-    camera.lookAt(player.localToWorld(new THREE.Vector3(-S.W * .2, y - .12, -30)));
+    camera.lookAt(player.localToWorld(new THREE.Vector3(-S.W * .2, y - .06, -40)));
     camera.updateMatrixWorld();
   }
   _r(s, c);
 };
-(function loop() { requestAnimationFrame(loop); const u = player.userData; if (u.swh) u.swh.rotation.z = -steer * 1.7; })();
+(function loop() { requestAnimationFrame(loop); const u = player.userData; if (u.swh) u.swh.rotation.z = -steer * 1.4; })();
 
 /* ---------- Gün saatine göre farlar/ambiyans + cüzdan göstergesi ---------- */
 setInterval(() => {
