@@ -569,7 +569,7 @@ gan.position.z = -260; scene.add(gan);
 
 /* ================= CAR BUILDER ================= */
 function extr(shape, w, bv) {
-  const g = new THREE.ExtrudeGeometry(shape, {depth: w - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 6, curveSegments: 22});
+  const g = new THREE.ExtrudeGeometry(shape, {depth: w - bv * 2, bevelEnabled: true, bevelThickness: bv, bevelSize: bv, bevelSegments: 12, curveSegments: 40});
   g.rotateY(-Math.PI / 2); g.translate((w - bv * 2) / 2, 0, 0); return g;
 }
 function bodyGeo(S) {
@@ -591,8 +591,8 @@ function bodyGeo(S) {
   return {lower: extr(a, S.W, .1), glass: extr(c, S.W * .9, .03), roof: extr(k, S.W * .84, .05), S};
 }
 const glassM = new THREE.MeshStandardMaterial({color: 0x0a0d14, metalness: .9, roughness: .05, transparent: true, opacity: .55, envMapIntensity: 2, depthWrite: false});
-const treadT = (() => { const t = new THREE.CanvasTexture(mkCanvas(128, 128, (x, w, h) => { x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c1c1c'; for (let i = 0; i < w; i += 8) x.fillRect(i, 0, 3, h); x.fillStyle = '#303030'; [.25, .5, .75].forEach(p => x.fillRect(0, h * p - 2, w, 4)); })); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 1); return t; })();
-const tyreM = new THREE.MeshStandardMaterial({color: 0x151517, roughness: .9, bumpMap: treadT, bumpScale: 1.6});
+const treadT = (() => { const t = new THREE.CanvasTexture(mkCanvas(256, 256, (x, w, h) => { x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c1c1c'; for (let i = 0; i < w; i += 10) x.fillRect(i, 0, 4, h); x.fillStyle = '#303030'; [.25, .5, .75].forEach(p => x.fillRect(0, h * p - 3, w, 6)); })); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); return t; })();
+const tyreM = new THREE.MeshStandardMaterial({color: 0x151517, roughness: .88, bumpMap: treadT, bumpScale: 2.0});
 const discM = new THREE.MeshStandardMaterial({color: 0x34373f, metalness: .8, roughness: .5});
 const blackM = new THREE.MeshStandardMaterial({color: 0x0b0b0e, roughness: .55});
 const chromeM = new THREE.MeshStandardMaterial({color: 0xdfe3ea, metalness: 1, roughness: .12});
