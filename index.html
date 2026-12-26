@@ -1296,7 +1296,7 @@ renderer.render = function (s, c) {
   const want = ck ? THREE.DoubleSide : THREE.FrontSide;
   if (pt.side !== want) { pt.side = want; pt.needsUpdate = true; }
   if (ck) {
-    const S = player.userData.S, y = Math.min(S.bh + .62, S.H - .1), z = (S.roofF + S.roofR) / 2 - .1;
+    const S = player.userData.S, y = S.bh + (S.H - S.bh) * .56, z = S.roofF + .18;
     player.updateMatrixWorld(true);
     camera.position.copy(player.localToWorld(new THREE.Vector3(-S.W * .2, y, z)));
     camera.lookAt(player.localToWorld(new THREE.Vector3(-S.W * .2, y - .12, -30)));
