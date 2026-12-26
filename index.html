@@ -626,12 +626,12 @@ function makeCar(idx, col, player) {
   if (!geoCache[idx]) { const S0 = Object.assign({}, SH[C.shape]); S0.L *= .96 + (j % 100) / 100 * .08; S0.W *= .98 + ((j % 37) / 37) * .05; geoCache[idx] = bodyGeo(S0); }
   const G = geoCache[idx], S = G.S, f = -S.L / 2, r = S.L / 2, W = S.W, bh = S.bh, H = S.H, gg = S.g, ch = H - bh, cf = S.roofF - S.runF, cr = S.roofR + S.runR;
   const g = new THREE.Group(), wheels = [], fronts = [], tailG = [];
-  const paint = new THREE.MeshPhysicalMaterial({color: col, metalness: .55, roughness: .3, clearcoat: 1, clearcoatRoughness: .04, envMapIntensity: 1.5});
-  const rimM = new THREE.MeshStandardMaterial({color: [0xd5d9e2, 0x6b7078, 0x16171a][j % 3], metalness: 1, roughness: .2, side: THREE.DoubleSide});
-  const calM = new THREE.MeshStandardMaterial({color: [0xd01c24, 0xf2b800, 0x1d5fd0][(j >> 2) % 3], roughness: .4});
+  const paint = new THREE.MeshPhysicalMaterial({color: col, metalness: .72, roughness: .22, clearcoat: 1, clearcoatRoughness: .025, envMapIntensity: 2.0});
+  const rimM = new THREE.MeshStandardMaterial({color: [0xdde2ec, 0x747b86, 0x181a1f][j % 3], metalness: 1, roughness: .12, envMapIntensity: 1.8, side: THREE.DoubleSide});
+  const calM = new THREE.MeshStandardMaterial({color: [0xe01c28, 0xf6c000, 0x1f68e0][(j >> 2) % 3], roughness: .28, metalness: .35});
   const bx = (w, h, d) => new THREE.BoxGeometry(w, h, d);
   const add = (geo, mat, x, y, z, cast = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = cast; g.add(m); return m; };
-  const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.45, S.L * 1.22), new THREE.MeshBasicMaterial({map: shadowT, transparent: true, depthWrite: false, opacity: .8}));
+  const sh = new THREE.Mesh(new THREE.PlaneGeometry(W * 1.48, S.L * 1.24), new THREE.MeshBasicMaterial({map: shadowT, transparent: true, depthWrite: false, opacity: .88}));
   sh.rotation.x = -Math.PI / 2; sh.position.y = .03; g.add(sh);
   add(G.lower, paint, 0, 0, 0); add(G.glass, glassM, 0, 0, 0, false).renderOrder = 5; add(G.roof, paint, 0, 0, 0);
   [-1, 1].forEach(s => {   // A and C pillars
@@ -642,7 +642,7 @@ function makeCar(idx, col, player) {
   add(bx(W * .915, ch, .08), paint, 0, (H + bh) / 2, (S.roofF + S.roofR) / 2 + .12, false);       // B pillar
   const gy = gg + (bh - gg) * .35;
   add(bx(W * .5, .22, .06), blackM, 0, gy, f + .02);                                               // grille
-  if (full) for (let i = 0; i < 4; i++) add(bx(W * .46, .018, .04), chromeM, 0, gy - .08 + i * .055, f - .005, false);
+  for (let i = 0; i < 4; i++) add(bx(W * .46, .018, .04), chromeM, 0, gy - .08 + i * .055, f - .005, false);
   add(new THREE.CylinderGeometry(.045, .045, .02, 20), chromeM, 0, gy + .16, f - .01, false).rotation.x = Math.PI / 2;   // badge
   add(bx(W * .8, .1, .3), blackM, 0, gg + .12, f + .1);                                            // front lip
   add(bx(W * .8, .12, .35), blackM, 0, gg + .12, r - .12);                                         // diffuser
