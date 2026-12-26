@@ -690,7 +690,7 @@ function makeCar(idx, col, player) {
   const wb = 0.95;
   [[-1, f + wb], [1, f + wb], [-1, r - wb], [1, r - wb]].forEach(([sx, z], i) => {
     const R = S.R, ar = new THREE.Mesh(new THREE.CircleGeometry(R + .09, 36), archM); ar.rotation.y = Math.PI / 2; ar.position.set(sx * (W / 2 + .015), R, z); g.add(ar);
-    const pv = makeWheel(R, S.wd, sx, rimM, calM, full); pv.position.set(sx * (W / 2 - .1), R, z); g.add(pv);
+    const pv = makeWheel(R, S.wd, sx, rimM, calM, full); pv.position.set(sx * (W / 2 - .01), R, z); g.add(pv);
     wheels.push(pv.userData.spin); if (i < 2) fronts.push(pv);
   });
   const tail = new THREE.MeshStandardMaterial({color: 0x550000, emissive: 0xff1a1a, emissiveIntensity: 1.6}), hy2 = bh - .2;
