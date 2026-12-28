@@ -11,36 +11,84 @@ struct TrafficCar {
     bool nearMissed;
 };
 
-static void DrawDetailedCar(float x, float z, Color body, bool isPlayer) {
+static void DrawDetailedCar(float x, float z, Color body, bool isPlayer, bool nitroOn = false, float wheelRot = 0.0f) {
     // Ground contact shadow
-    DrawCube({x, 0.015f, z}, 2.15f, 0.02f, 4.6f, {0, 0, 0, 120});
+    DrawCube({x, 0.015f, z}, 2.25f, 0.02f, 4.75f, {0, 0, 0, 145});
 
-    // Lower chassis & bumper
-    DrawCube({x, 0.56f, z}, 1.9f, 0.56f, 4.4f, body);
-    DrawCube({x, 0.34f, z}, 1.94f, 0.18f, 4.48f, {24, 24, 30, 255});
+    // Lower chassis, side skirts & aero splitter
+    DrawCube({x, 0.56f, z}, 1.92f, 0.54f, 4.42f, body);
+    DrawCube({x, 0.28f, z}, 2.02f, 0.14f, 4.54f, {22, 22, 28, 255});
+    DrawCube({x, 0.22f, z - 2.28f}, 2.04f, 0.06f, 0.28f, {16, 16, 20, 255}); // front splitter
+    DrawCube({x, 0.26f, z + 2.24f}, 1.88f, 0.16f, 0.18f, {16, 16, 20, 255}); // rear diffuser
 
-    // Cabin / greenhouse
-    DrawCube({x, 1.06f, z + 0.18f}, 1.56f, 0.48f, 2.2f, {16, 22, 36, 255});
-    DrawCube({x, 1.32f, z + 0.2f}, 1.44f, 0.08f, 1.75f, body);
+    // Sculpted hood + vent (player)
+    DrawCube({x, 0.84f, z - 1.32f}, 1.72f, 0.08f, 1.55f, body);
+    if (isPlayer) {
+        DrawCube({x, 0.89f, z - 1.15f}, 0.62f, 0.06f, 0.72f, {22, 24, 30, 255});
+    }
 
-    // 4 wheels (rubber tire + metallic rim)
-    const float wx[2] = {-0.96f, 0.96f};
-    const float wz[2] = {-1.32f, 1.32f};
-    for (float sx : wx) {
-        for (float sz : wz) {
-            DrawCylinderEx({x + sx - 0.13f, 0.34f, z + sz}, {x + sx + 0.13f, 0.34f, z + sz}, 0.34f, 0.34f, 16, {18, 18, 22, 255});
-            DrawCylinderEx({x + sx - 0.145f, 0.34f, z + sz}, {x + sx + 0.145f, 0.34f, z + sz}, 0.21f, 0.21f, 12, {205, 212, 224, 255});
+    // Cabin / tinted windshield & roof
+    DrawCube({x, 1.07f, z + 0.16f}, 1.56f, 0.48f, 2.22f, {14, 20, 34, 255});
+    DrawCube({x, 1.33f, z + 0.18f}, 1.44f, 0.08f, 1.76f, body);
+
+    // Side mirrors
+    DrawCube({x - 0.98f, 0.92f, z - 0.48f}, 0.22f, 0.1f, 0.14f, body);
+    DrawCube({x + 0.98f, 0.92f, z - 0.48f}, 0.22f, 0.1f, 0.14f, body);
+
+    // Front grille & chrome slats
+    DrawCube({x, 0.48f, z - 2.22f}, 1.08f, 0.24f, 0.06f, {14, 14, 18, 255});
+    for (int i = 0; i < 3; ++i) {
+        DrawCube({x, 0.41f + static_cast<float>(i) * 0.07f, z - 2.24f}, 1.02f, 0.018f, 0.04f, {205, 212, 224, 255});
+    }
+
+    // GT Rear Wing (player)
+    if (isPlayer) {
+        DrawCube({x - 0.62f, 1.04f, z + 1.98f}, 0.06f, 0.34f, 0.14f, {20, 22, 28, 255});
+        DrawCube({x + 0.62f, 1.04f, z + 1.98f}, 0.06f, 0.34f, 0.14f, {20, 22, 28, 255});
+        DrawCube({x, 1.22f, z + 2.02f}, 1.98f, 0.06f, 0.34f, {20, 22, 28, 255});
+    }
+
+    // Dual exhaust pipes + Nitro flames
+    const float ex[2] = {-0.52f, 0.52f};
+    for (float sx : ex) {
+        DrawCylinderEx({x + sx, 0.27f, z + 2.18f}, {x + sx, 0.27f, z + 2.38f}, 0.075f, 0.075f, 10, {180, 186, 198, 255});
+        if (nitroOn) {
+            DrawSphere({x + sx, 0.27f, z + 2.52f}, 0.11f, {255, 145, 45, 230});
+            DrawSphere({x + sx, 0.27f, z + 2.74f}, 0.07f, {110, 200, 255, 210});
         }
     }
 
-    // Headlights (front = -z)
-    DrawCube({x - 0.62f, 0.58f, z - 2.21f}, 0.42f, 0.16f, 0.05f, {255, 245, 200, 255});
-    DrawCube({x + 0.62f, 0.58f, z - 2.21f}, 0.42f, 0.16f, 0.05f, {255, 245, 200, 255});
+    // 4 detailed wheels (wide rubber tire, brake disc, caliper, 5-spoke metallic rim)
+    const float wx[2] = {-0.96f, 0.96f};
+    const float wz[2] = {-1.34f, 1.34f};
+    for (float sx : wx) {
+        for (float sz : wz) {
+            const float wxp = x + sx;
+            const float wzp = z + sz;
+            const float sideSign = (sx < 0.0f) ? -1.0f : 1.0f;
+            DrawCylinderEx({wxp - 0.14f, 0.34f, wzp}, {wxp + 0.14f, 0.34f, wzp}, 0.35f, 0.35f, 20, {18, 18, 22, 255});
+            DrawCylinderEx({wxp - 0.15f, 0.34f, wzp}, {wxp + 0.15f, 0.34f, wzp}, 0.23f, 0.23f, 16, {195, 202, 216, 255});
+            DrawCylinderEx({wxp - 0.156f, 0.34f, wzp}, {wxp + 0.156f, 0.34f, wzp}, 0.17f, 0.17f, 14, {38, 40, 48, 255});
+            // Red brake caliper
+            DrawCube({wxp + sideSign * 0.08f, 0.43f, wzp + 0.08f}, 0.06f, 0.13f, 0.11f, {220, 32, 42, 255});
+            // Center lug nut cap
+            DrawCylinderEx({wxp + sideSign * 0.15f, 0.34f, wzp}, {wxp + sideSign * 0.175f, 0.34f, wzp}, 0.055f, 0.055f, 10, {230, 234, 240, 255});
+            (void)wheelRot;
+        }
+    }
 
-    // Taillights (rear = +z)
-    const Color tail = isPlayer ? Color{255, 45, 55, 255} : Color{220, 35, 45, 255};
-    DrawCube({x - 0.62f, 0.62f, z + 2.21f}, 0.48f, 0.15f, 0.06f, tail);
-    DrawCube({x + 0.62f, 0.62f, z + 2.21f}, 0.48f, 0.15f, 0.06f, tail);
+    // Dual headlights + LED strip (front = -z)
+    DrawCube({x - 0.62f, 0.60f, z - 2.22f}, 0.46f, 0.14f, 0.05f, {255, 248, 210, 255});
+    DrawCube({x + 0.62f, 0.60f, z - 2.22f}, 0.46f, 0.14f, 0.05f, {255, 248, 210, 255});
+    DrawCube({x - 0.62f, 0.68f, z - 2.22f}, 0.46f, 0.03f, 0.05f, {210, 235, 255, 255});
+    DrawCube({x + 0.62f, 0.68f, z - 2.22f}, 0.46f, 0.03f, 0.05f, {210, 235, 255, 255});
+
+    // Taillights + center light bar + license plate (rear = +z)
+    const Color tail = isPlayer ? Color{255, 42, 52, 255} : Color{220, 34, 44, 255};
+    DrawCube({x - 0.62f, 0.62f, z + 2.22f}, 0.50f, 0.14f, 0.06f, tail);
+    DrawCube({x + 0.62f, 0.62f, z + 2.22f}, 0.50f, 0.14f, 0.06f, tail);
+    DrawCube({x, 0.62f, z + 2.22f}, 0.72f, 0.05f, 0.05f, tail);
+    DrawCube({x, 0.44f, z + 2.22f}, 0.52f, 0.14f, 0.04f, {236, 236, 240, 255});
 }
 
 int main() {
@@ -188,7 +236,7 @@ int main() {
             }
 
             // Player car (detailed)
-            DrawDetailedCar(playerX, 0.0f, {232, 69, 107, 255}, true);
+            DrawDetailedCar(playerX, 0.0f, {232, 69, 107, 255}, true, nitro, roadScroll);
 
             // Traffic cars (detailed)
             for (const auto& c : traffic) {
